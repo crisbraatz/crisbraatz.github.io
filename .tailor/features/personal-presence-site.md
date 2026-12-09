@@ -1,7 +1,8 @@
 # Feature: Bilingual Personal Presence Site (`personal-presence-site`)
 
 - **Date:** `2026-12-09`
-- **Command:** `tailor-add-feature`
+- **Last Changed:** `2026-12-09` (`tailor-change-feature`)
+- **Command:** `tailor-add-feature` / `tailor-change-feature`
 
 ## Problem
 
@@ -15,8 +16,8 @@ Built the complete bilingual static presence site in Midnight Console & Emerald 
 - **Sticky Header & `⌘K` Command Palette**: `[>█] crisbraatz` brand link, three focused section links (`About`, `Projects`, `Reading` — no redundant Contact section), `⌘K` native `<dialog>` quick navigation/search palette (with instant open/close, keyboard arrows, Enter, Escape, theme toggle, language switch, and email copy), `EN / PT-BR` locale switcher persisting to `localStorage`, and Dark/Light theme toggle persisting to `localStorage` with a zero-flash boot script.
 - **Hero & Identity**: terminal-prompt greeting, positioning headline, concise lead, direct contact actions (Email, GitHub, LinkedIn), and theme-aware portrait (`avatar-dark.jpg` in dark mode, `avatar-light.jpg` in light mode).
 - **About with Interactive 3D Flip Cards**: one serious career paragraph followed by four accessible 3D flip cards (single-flipped accordion behavior) featuring playful visuals on the front (Basketball + Los Angeles Lakers + Kobe Bryant portrait; Summer/Ocean/SUP/Diving illustration; Dachshund illustration; Volkswagen 2019 → Audi 2022 → Porsche 2023 crest) and personal copy on the back.
-- **Selected Open-Source Projects**: `Tailor`, `Aspiready`, `MetaphonePtBr` (50K+ NuGet downloads), and `Chronova` with official local brand marks, inline SVG tech stack icons, and hover lift transitions.
-- **Chronological Filterable Reading Shelf**: 12 curated books ordered chronologically by original first-publication year (`Antiquity` through `2018`) across four balanced categories (`Code`, `Leadership`, `Discipline`, `Perspective`, 3 books each), official bundled cover art with 3D cover-lift hover, live count badge, and a 4-column desktop grid.
+- **Selected Open-Source Projects**: `Tailor` (`Multi-Agent`, `Claude Code`, `ChatGPT`, `Antigravity CLI`, `GitHub Copilot`), `Aspiready` (`.NET Aspire`, `Angular`, `PostgreSQL`, `RabbitMQ`, `Valkey / Redis`, `RustFS`, `Caddy`, `Docker / Podman`, `Playwright`), `MetaphonePtBr` (`.NET`, `C#`, `NuGet`, 50K+ NuGet downloads), and `Chronova` (`Go`, `Terminal TUI`) with official local brand marks, inline SVG tech stack icons, and hover lift transitions.
+- **Chronological Filterable Reading Shelf**: 12 curated books ordered chronologically by original first-publication year (`Antiquity` through `2018`) across four balanced categories (`Code`, `Leadership`, `Discipline`, `Perspective`, 3 books each), official bundled cover art (including a classic dark leather gold-foil Holy Bible hardcover) with 3D cover-lift hover, live count badge, and a 4-column desktop grid.
 
 ## Flow
 

@@ -1,20 +1,25 @@
 import type { SupportedLocale } from '../i18n/locale';
 
 export type TechIconId =
+  | 'workflow'
+  | 'claude'
+  | 'openai'
+  | 'copilot'
+  | 'antigravity'
   | 'dotnet'
+  | 'aspire'
   | 'csharp'
   | 'angular'
   | 'postgresql'
   | 'rabbitmq'
+  | 'valkey'
+  | 'rustfs'
+  | 'caddy'
   | 'docker'
   | 'playwright'
   | 'nuget'
   | 'go'
-  | 'shell'
-  | 'claude'
-  | 'openai'
-  | 'copilot'
-  | 'git';
+  | 'shell';
 
 export interface ProjectItem {
   readonly id: string;
@@ -41,16 +46,16 @@ export const PROJECTS: readonly ProjectItem[] = [
       'pt-BR': 'Workflow multi-agente agnóstico de IA',
     },
     summary: {
-      en: 'An open-source team of AI agents that interviews you, decides architecture with you, and ships maintainable software across Claude Code, OpenAI Codex, GitHub Copilot, and Antigravity CLI — with persistent memory and automated security gates.',
+      en: 'An open-source team of AI agents that interviews you, decides architecture with you, and ships maintainable software across Claude Code, ChatGPT, Antigravity CLI, and GitHub Copilot — with persistent memory and automated security gates.',
       'pt-BR':
-        'Framework open source multi-agente compatível com Claude Code, OpenAI Codex, GitHub Copilot e Antigravity CLI que entrevista, decide arquitetura com você e constrói software com memória persistente e quality gates automatizados.',
+        'Framework open source multi-agente compatível com Claude Code, ChatGPT, Antigravity CLI e GitHub Copilot que entrevista, decide arquitetura com você e constrói software com memória persistente e quality gates automatizados.',
     },
     techIcons: [
-      { id: 'shell', label: 'Shell / CLI' },
+      { id: 'workflow', label: 'Multi-Agent' },
       { id: 'claude', label: 'Claude Code' },
-      { id: 'openai', label: 'OpenAI Codex' },
+      { id: 'openai', label: 'ChatGPT' },
+      { id: 'antigravity', label: 'Antigravity CLI' },
       { id: 'copilot', label: 'GitHub Copilot' },
-      { id: 'git', label: 'Git' },
     ],
   },
   {
@@ -65,15 +70,18 @@ export const PROJECTS: readonly ProjectItem[] = [
       'pt-BR': 'Arquitetura multi-tenant',
     },
     summary: {
-      en: 'Production-grade multi-tenant reference architecture combining ASP.NET Core (.NET 10), background workers, Angular, and .NET Aspire behind Caddy HTTPS — with PostgreSQL, RabbitMQ, Passkeys, Testcontainers, and Playwright E2E.',
+      en: 'Production-grade multi-tenant reference architecture combining ASP.NET Core (.NET 10), background workers, Angular, and .NET Aspire behind Caddy HTTPS — with PostgreSQL, RabbitMQ, Valkey, RustFS, Passkeys, Testcontainers, and Playwright E2E.',
       'pt-BR':
-        'Template multi-tenant pronto para produção unindo ASP.NET Core (.NET 10), background workers, Angular e .NET Aspire atrás de Caddy HTTPS — com PostgreSQL, RabbitMQ, Passkeys, Testcontainers e Playwright E2E.',
+        'Template multi-tenant pronto para produção unindo ASP.NET Core (.NET 10), background workers, Angular e .NET Aspire atrás de Caddy HTTPS — com PostgreSQL, RabbitMQ, Valkey, RustFS, Passkeys, Testcontainers e Playwright E2E.',
     },
     techIcons: [
-      { id: 'dotnet', label: '.NET' },
+      { id: 'aspire', label: '.NET Aspire' },
       { id: 'angular', label: 'Angular' },
       { id: 'postgresql', label: 'PostgreSQL' },
       { id: 'rabbitmq', label: 'RabbitMQ' },
+      { id: 'valkey', label: 'Valkey / Redis' },
+      { id: 'rustfs', label: 'RustFS' },
+      { id: 'caddy', label: 'Caddy' },
       { id: 'docker', label: 'Docker / Podman' },
       { id: 'playwright', label: 'Playwright' },
     ],
@@ -119,7 +127,6 @@ export const PROJECTS: readonly ProjectItem[] = [
     techIcons: [
       { id: 'go', label: 'Go' },
       { id: 'shell', label: 'Terminal TUI' },
-      { id: 'git', label: 'GitHub Releases' },
     ],
   },
 ];

@@ -55,6 +55,21 @@ describe('content and asset integrity', () => {
       expect(project.iconLight.startsWith('/images/projects/')).toBe(true);
       expect(project.url.startsWith('https://')).toBe(true);
     }
+
+    const byId = Object.fromEntries(PROJECTS.map((project) => [project.id, project]));
+    expect(byId.tailor?.techIcons.map((t) => t.id)).toEqual([
+      'workflow',
+      'claude',
+      'openai',
+      'antigravity',
+      'copilot',
+    ]);
+    expect(byId.aspiready?.techIcons.map((t) => t.id)).toContain('aspire');
+    expect(byId.aspiready?.techIcons.map((t) => t.id)).not.toContain('dotnet');
+    expect(byId.aspiready?.techIcons.map((t) => t.id)).toContain('valkey');
+    expect(byId.aspiready?.techIcons.map((t) => t.id)).toContain('rustfs');
+    expect(byId.aspiready?.techIcons.map((t) => t.id)).toContain('caddy');
+    expect(byId.chronova?.techIcons.map((t) => t.id)).toEqual(['go', 'shell']);
   });
 
   it('ships all 12 books ordered chronologically by first publication year across all 4 categories', () => {

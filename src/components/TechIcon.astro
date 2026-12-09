@@ -9,6 +9,38 @@ interface Props {
 const { id, size = 16 } = Astro.props;
 ---
 
+{id === 'workflow' && (
+  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="none">
+    <path
+      d="M7.8 8.5 11.2 11.2M16.2 8.5 12.8 11.2M12 14.5v2.2"
+      stroke="var(--color-accent)"
+      stroke-width="1.8"
+      stroke-linecap="round"
+    />
+    <circle cx="6" cy="7" r="2.7" stroke="currentColor" stroke-width="1.7" />
+    <circle cx="18" cy="7" r="2.7" stroke="currentColor" stroke-width="1.7" />
+    <circle cx="12" cy="12" r="2.4" fill="var(--color-accent)" />
+    <circle cx="12" cy="19" r="2.5" stroke="currentColor" stroke-width="1.7" />
+  </svg>
+)}
+
+{id === 'antigravity' && (
+  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="none">
+    <defs>
+      <linearGradient id="ag-grad" x1="3" y1="20" x2="21" y2="4" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#3B82F6" />
+        <stop offset="55%" stop-color="#8B5CF6" />
+        <stop offset="100%" stop-color="#34D399" />
+      </linearGradient>
+    </defs>
+    <path
+      d="M5.2 19.2c1.8-6.4 4.2-13.7 6.8-13.7s5 7.3 6.8 13.7c-2.6-1.8-4.8-3.6-6.8-3.6s-4.2 1.8-6.8 3.6Z"
+      fill="url(#ag-grad)"
+    />
+    <circle cx="12" cy="10.2" r="1.8" fill="#fff" />
+  </svg>
+)}
+
 {id === 'dotnet' && (
   <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="none">
     <rect x="2" y="2" width="20" height="20" rx="5" fill="#512BD4" />
@@ -19,6 +51,16 @@ const { id, size = 16 } = Astro.props;
       stroke-width="1.65"
       stroke-linecap="round"
       stroke-linejoin="round"
+    />
+  </svg>
+)}
+
+{id === 'aspire' && (
+  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="none">
+    <path d="M12 2.4 20.4 7.2v9.6L12 21.6 3.6 16.8V7.2L12 2.4Z" fill="#744DA9" />
+    <path
+      d="M12 6.6 16.8 16h-2.5l-1-2.1h-2.6L9.7 16H7.2L12 6.6Zm0 3.7-.8 1.9h1.6l-.8-1.9Z"
+      fill="#fff"
     />
   </svg>
 )}
@@ -75,6 +117,47 @@ const { id, size = 16 } = Astro.props;
       fill="#FF6600"
     />
     <rect x="13.5" y="13.5" width="3.6" height="3.6" rx="0.9" fill="#fff" />
+  </svg>
+)}
+
+{id === 'valkey' && (
+  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="none">
+    <path d="M12 2.4 20 6.8v10.4L12 21.6 4 17.2V6.8L12 2.4Z" fill="#4338CA" />
+    <path
+      d="M7.6 8.4 12 16.4l4.4-8"
+      stroke="#fff"
+      stroke-width="2.1"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <circle cx="12" cy="8.2" r="1.4" fill="#38BDF8" />
+  </svg>
+)}
+
+{id === 'rustfs' && (
+  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="none">
+    <path d="M12 2.8 20 7.2v9.6L12 21.2 4 16.8V7.2L12 2.8Z" fill="#CE422B" />
+    <path
+      d="M4.6 7.6 12 11.8l7.4-4.2M12 11.8v9"
+      stroke="#fff"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
+)}
+
+{id === 'caddy' && (
+  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="none">
+    <circle cx="12" cy="12" r="9.6" fill="#1F88C0" />
+    <path
+      d="M8.8 11V9.2a3.2 3.2 0 1 1 6.4 0V11"
+      stroke="#fff"
+      stroke-width="1.8"
+      stroke-linecap="round"
+    />
+    <rect x="7.4" y="11" width="9.2" height="6.8" rx="1.8" fill="#22C55E" />
+    <circle cx="12" cy="14.4" r="1.1" fill="#fff" />
   </svg>
 )}
 
@@ -179,23 +262,5 @@ const { id, size = 16 } = Astro.props;
     />
     <rect x="7.4" y="10.8" width="3.2" height="3.2" rx="1" fill="var(--color-accent)" />
     <rect x="13.4" y="10.8" width="3.2" height="3.2" rx="1" fill="var(--color-accent)" />
-  </svg>
-)}
-
-{id === 'git' && (
-  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="none">
-    <rect
-      x="4.8"
-      y="4.8"
-      width="14.4"
-      height="14.4"
-      rx="2.6"
-      transform="rotate(45 12 12)"
-      fill="#F05032"
-    />
-    <path d="M12 7.2v9.6M12 10.5l3.2 3.2" stroke="#fff" stroke-width="1.7" stroke-linecap="round" />
-    <circle cx="12" cy="8.2" r="1.5" fill="#fff" />
-    <circle cx="12" cy="15.8" r="1.5" fill="#fff" />
-    <circle cx="15.4" cy="13.7" r="1.5" fill="#fff" />
   </svg>
 )}
