@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="186" viewBox="0 0 374 68" role="img" aria-labelledby="title desc">
+  <title id="title">crisbraatz</title>
+  <desc id="desc">The crisbraatz wordmark paired with a terminal prompt and block cursor emblem for dark surfaces.</desc>
+  <g transform="translate(2 2) scale(0.5)">
+    <rect x="10" y="14" width="108" height="100" rx="22" fill="#131B33" stroke="#34D399" stroke-width="8"/>
+    <path fill="#EDF2FF" d="M34 44 64 64 34 84V69l12-5-12-5V44Z"/>
+    <rect x="72" y="44" width="22" height="40" rx="4" fill="#34D399"/>
+  </g>
+  <g fill="none" stroke="#EDF2FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M106 31.5C103.5 28 99.5 26 95 26c-7 0-12 5.5-12 13s5 13 12 13c4.5 0 8.5-2 11-5.5"/>
+    <path d="M117 26v26m0-15c0-6.5 4-11 10-11h3"/>
+    <path d="M140 26v26"/>
+    <path d="M171 30.5c-2.2-3-5.8-4.5-10-4.5-5.5 0-9.2 2.8-9.2 6.8 0 4.2 3.8 5.8 9.8 6.8 6 1 10 2.8 10 6.8 0 4.3-4.2 6.6-10.2 6.6-4.8 0-8.6-1.7-10.8-4.8"/>
+  </g>
+  <circle cx="140" cy="16.5" r="3.2" fill="#EDF2FF"/>
+  <g fill="none" stroke="#34D399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M185 14v38m0-15c1.5-6.5 6.2-11 12-11 7 0 11.8 5.5 11.8 13S204 52 197 52c-5.8 0-10.5-4.5-12-11"/>
+    <path d="M220 26v26m0-15c0-6.5 4-11 10-11h3"/>
+    <path d="M245 30c2.6-2.8 6.4-4 10.2-4 6.2 0 9.8 3.6 9.8 9.5V52m0-13h-10.5c-6.8 0-11 2.4-11 6.5 0 3.8 3.2 6.5 8.5 6.5 6.8 0 13-4.6 13-10.5"/>
+    <path d="M279 30c2.6-2.8 6.4-4 10.2-4 6.2 0 9.8 3.6 9.8 9.5V52m0-13h-10.5c-6.8 0-11 2.4-11 6.5 0 3.8 3.2 6.5 8.5 6.5 6.8 0 13-4.6 13-10.5"/>
+    <path d="M317 16v28.5c0 4.8 2.8 7.5 7.5 7.5h3.5M310 26h16"/>
+    <path d="M338 26h22L338 52h22"/>
+  </g>
+</svg>

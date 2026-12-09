@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "tailorVersion": "v1.1.0",
+  "initialized": true,
+  "initializedBy": "tailor-new-project",
+  "profile": "professional",
+  "saveMode": "main",
+  "platforms": ["web"],
+  "environments": ["local", "production"],
+  "repository": {
+    "remote": "origin",
+    "host": "github"
+  },
+  "exemplar": null,
+  "pending": {
+    "warningsBaseline": null,
+    "readabilityDebt": 0
+  },
+  "lastCommand": {
+    "name": "tailor-new-project",
+    "finishedAt": "2026-12-09T17:28:00Z"
+  }
+}

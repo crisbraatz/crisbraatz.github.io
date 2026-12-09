@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">crisbraatz icon</title>
+  <desc id="desc">A dark terminal frame with an emerald border, prompt chevron, and solid block cursor.</desc>
+  <rect x="10" y="14" width="108" height="100" rx="22" fill="#0B1020" stroke="#059669" stroke-width="8"/>
+  <path fill="#EDF2FF" d="M34 44 64 64 34 84V69l12-5-12-5V44Z"/>
+  <rect x="72" y="44" width="22" height="40" rx="4" fill="#34D399"/>
+</svg>

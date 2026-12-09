@@ -1,0 +1,32 @@
+---
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/700.css';
+import '@fontsource/plus-jakarta-sans/400.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/plus-jakarta-sans/700.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+import Head from '../components/Head.astro';
+import { DEFAULT_LOCALE, type SupportedLocale } from '../i18n/locale';
+
+interface Props {
+  locale?: SupportedLocale | undefined;
+  title?: string | undefined;
+  description?: string | undefined;
+}
+
+const { locale = DEFAULT_LOCALE, title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <Head locale={locale} title={title} description={description} />
+  </head>
+  <body>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>

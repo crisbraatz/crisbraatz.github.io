@@ -1,0 +1,55 @@
+---
+import { DEFAULT_LOCALE, LOCALE_PATHS, SITE_METADATA, type SupportedLocale } from '../i18n/locale';
+
+interface Props {
+  locale?: SupportedLocale | undefined;
+  title?: string | undefined;
+  description?: string | undefined;
+}
+
+const { locale = DEFAULT_LOCALE, title, description } = Astro.props;
+const metadata = SITE_METADATA[locale];
+const pageTitle = title ?? metadata.title;
+const pageDescription = description ?? metadata.description;
+const siteOrigin = Astro.site ?? new URL('https://crisbraatz.github.io');
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+const openGraphImageUrl = new URL('/crisbraatz.png', siteOrigin).toString();
+const openGraphLocale = locale === 'pt-BR' ? 'pt_BR' : 'en_US';
+const alternateOpenGraphLocale = locale === 'pt-BR' ? 'en_US' : 'pt_BR';
+const englishUrl = new URL(LOCALE_PATHS.en, siteOrigin).toString();
+const portugueseUrl = new URL(LOCALE_PATHS['pt-BR'], siteOrigin).toString();
+const rootUrl = new URL('/', siteOrigin).toString();
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{pageTitle}</title>
+<meta name="description" content={pageDescription} />
+<meta name="author" content="Cristopher Braatz Cardoso" />
+<meta name="theme-color" content="#0B1020" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={pageDescription} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={openGraphImageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content={openGraphLocale} />
+<meta property="og:locale:alternate" content={alternateOpenGraphLocale} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={pageTitle} />
+<meta name="twitter:description" content={pageDescription} />
+<meta name="twitter:image" content={openGraphImageUrl} />
+
+<link rel="canonical" href={canonicalUrl} />
+<link rel="alternate" hreflang="en" href={englishUrl} />
+<link rel="alternate" hreflang="pt-BR" href={portugueseUrl} />
+<link rel="alternate" hreflang="x-default" href={rootUrl} />
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />

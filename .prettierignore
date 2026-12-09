@@ -1,0 +1,10 @@
+dist/
+.astro/
+node_modules/
+.tailor/session/
+playwright-report/
+test-results/
+coverage/
+package-lock.json
+public/site.webmanifest
+brand/

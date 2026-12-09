@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+set -eu
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "gitleaks is required for pre-commit secret scanning. Install gitleaks and retry." >&2
+  exit 1
+fi
+
+gitleaks protect --staged --redact --verbose

@@ -1,0 +1,19 @@
+# Build outputs
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Test artifacts
+playwright-report/
+test-results/
+coverage/
+
+# OS & editors
+.DS_Store
+*.log
+
+# Tailor local session & non-open skills
+.tailor/session/
+.tailor/skills/local/
