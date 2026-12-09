@@ -11,13 +11,13 @@
     "remote": "origin",
     "host": "github"
   },
-  "exemplar": null,
+  "exemplar": ".tailor/exemplar.md",
   "pending": {
     "warningsBaseline": null,
     "readabilityDebt": 0
   },
   "lastCommand": {
-    "name": "tailor-new-project",
-    "finishedAt": "2026-12-09T17:28:00Z"
+    "name": "tailor-add-feature",
+    "finishedAt": "2026-12-09T20:06:00Z"
   }
 }

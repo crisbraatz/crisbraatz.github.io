@@ -1,0 +1,184 @@
+---
+import { getLocalePath, type SupportedLocale } from '../i18n/locale';
+import type { SiteDictionary } from '../i18n/translations';
+import UiIcon from './UiIcon.astro';
+
+interface Props {
+  locale: SupportedLocale;
+  copy: SiteDictionary['nav'];
+}
+
+const { locale, copy } = Astro.props;
+const targetLocale: SupportedLocale = locale === 'en' ? 'pt-BR' : 'en';
+const targetHref = getLocalePath(targetLocale);
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href={`#top`} class="brand-link" aria-label="Cristopher Braatz Cardoso">
+      <img
+        src="/images/crisbraatz-logo-dark.svg"
+        alt="crisbraatz"
+        width="148"
+        height="27"
+        class="logo-for-dark"
+      />
+      <img
+        src="/images/crisbraatz-logo-light.svg"
+        alt="crisbraatz"
+        width="148"
+        height="27"
+        class="logo-for-light"
+      />
+    </a>
+
+    <nav class="primary-nav" aria-label={copy.primaryLabel}>
+      <a href="#about">{copy.about}</a>
+      <a href="#projects">{copy.projects}</a>
+      <a href="#reading">{copy.reading}</a>
+    </nav>
+
+    <div class="header-controls">
+      <button
+        type="button"
+        class="control-btn cmd-btn"
+        data-open-command-palette
+        aria-label={copy.commandButton}
+      >
+        <UiIcon name="command" size={14} />
+        <kbd>K</kbd>
+      </button>
+
+      <a href={targetHref} class="control-btn lang-btn" data-locale-switch={targetLocale}>
+        <UiIcon name="globe" size={14} />
+        <span>{copy.switchLanguageShort}</span>
+        <span class="sr-only"> — {copy.switchLanguageLabel}</span>
+      </a>
+
+      <button
+        type="button"
+        class="control-btn icon-only"
+        data-theme-toggle
+        aria-label={copy.toggleThemeLabel}
+        aria-pressed="false"
+      >
+        <span class="asset-for-dark">
+          <UiIcon name="sun" size={16} />
+        </span>
+        <span class="asset-for-light">
+          <UiIcon name="moon" size={16} />
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    backdrop-filter: blur(14px);
+    background-color: color-mix(in srgb, var(--color-bg) 82%, transparent);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .header-inner {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0.9rem var(--space-6);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .brand-link img {
+    height: 26px;
+    width: auto;
+  }
+
+  .primary-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+  }
+
+  .primary-nav a {
+    text-decoration: none;
+    padding: 0.25rem 0;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .primary-nav a:hover {
+    color: var(--color-text);
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .control-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    height: 34px;
+    padding: 0 0.65rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .control-btn:hover {
+    border-color: var(--color-accent);
+    color: var(--color-text);
+  }
+
+  .control-btn:active {
+    transform: scale(0.97);
+  }
+
+  .control-btn.icon-only {
+    width: 34px;
+    padding: 0;
+  }
+
+  .cmd-btn kbd {
+    font-family: inherit;
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  @media (width <= 760px) {
+    .primary-nav {
+      display: none;
+    }
+
+    .header-inner {
+      padding: 0.8rem var(--space-4);
+    }
+  }
+</style>

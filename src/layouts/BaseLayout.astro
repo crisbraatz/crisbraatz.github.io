@@ -8,25 +8,42 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 
 import Head from '../components/Head.astro';
-import { DEFAULT_LOCALE, type SupportedLocale } from '../i18n/locale';
+import { DEFAULT_LOCALE, THEME_STORAGE_KEY, type SupportedLocale } from '../i18n/locale';
 
 interface Props {
   locale?: SupportedLocale | undefined;
   title?: string | undefined;
   description?: string | undefined;
+  bodyClass?: string | undefined;
 }
 
-const { locale = DEFAULT_LOCALE, title, description } = Astro.props;
+const { locale = DEFAULT_LOCALE, title, description, bodyClass } = Astro.props;
 ---
 
 <!doctype html>
 <html lang={locale}>
   <head>
     <Head locale={locale} title={title} description={description} />
+    <script is:inline define:vars={{ themeStorageKey: THEME_STORAGE_KEY }}>
+      (() => {
+        try {
+          const savedTheme = window.localStorage.getItem(themeStorageKey);
+
+          if (savedTheme === 'dark' || savedTheme === 'light') {
+            document.documentElement.dataset.theme = savedTheme;
+
+            return;
+          }
+        } catch {
+          // Storage access may be restricted in private browsing modes.
+        }
+
+        const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+        document.documentElement.dataset.theme = prefersLight ? 'light' : 'dark';
+      })();
+    </script>
   </head>
-  <body>
-    <main>
-      <slot />
-    </main>
+  <body class={bodyClass}>
+    <slot />
   </body>
 </html>

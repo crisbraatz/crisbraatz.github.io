@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="244 129 446 446" role="img" aria-labelledby="title desc">
+  <title id="title">Aspiready icon</title>
+  <desc id="desc">An angular capital A with a check mark forming its crossbar.</desc>
+  <g fill="#240D43" fill-rule="evenodd">
+    <path d="M322 467 446 238h49l118 229h-42L470 271 364 467Z"/>
+  </g>
+  <g fill="#7118D6" fill-rule="evenodd">
+    <path d="m416 403 17-17 20 19 43-42 17 17-60 58Z"/>
+  </g>
+</svg>

@@ -2,9 +2,9 @@
 
 ## 1. Business
 
-- **Goal:** Cristopher Braatz Cardoso's minimalist, high-craft personal presence site and open-source project showcase — focusing on who he is (professionally and personally), selected open-source projects (`Tailor`, `Aspiready`, `MetaphonePtBr`, `Chronova`), a curated reading shelf, and direct contact links.
+- **Goal:** Cristopher Braatz Cardoso's minimalist, high-craft personal presence site and open-source project showcase — focusing on who he is (professionally and personally), selected open-source projects (`Tailor`, `Aspiready`, `MetaphonePtBr`, `Chronova`), a filterable chronological reading shelf, and direct Hero contact links.
 - **Audience:** International and Brazilian engineering leaders, technical recruiters, peers, and open-source users.
-- **Problem & Restrictions:** Avoids duplicating LinkedIn (no employment timeline, company list, courses/certifications catalog, skill tag clouds, or resume PDF download links); remains strictly NDA-safe.
+- **Problem & Restrictions:** Avoids duplicating LinkedIn (no employment timeline, company list, courses/certifications catalog, skill tag clouds, or resume PDF download links); avoids redundant contact sections; omits family details; remains strictly NDA-safe.
 - **Volume:** 100% static read-only traffic served by GitHub Pages CDN (load testing not applicable).
 - **Product Purpose & License:** Personal website, **All Rights Reserved**, hosted in a public GitHub repository with a protected `main` branch.
 - **Product Languages:** English (`en`, default, `/en/`) and Brazilian Portuguese (`pt-BR`, `/pt-br/`), with browser/OS language detection at `/` and shared SEO/OpenGraph/favicon metadata across every route.
@@ -25,8 +25,9 @@
 ## 4. Architecture
 
 - **Style:** Static Content-First Modular Astro (SSG) ([ADR 5](decisions/0005-use-static-content-first-i18n-architecture.md)).
-- **Structure:** `src/components/` (`Head.astro`), `src/layouts/` (`BaseLayout.astro`), `src/i18n/` (`locale.ts`), `src/styles/` (`tokens.css`, `global.css`), `src/content.config.ts`, `src/pages/` (`/`, `/en/`, `/pt-br/`), `brand/` (Midnight Console & Emerald `[>█]` SVGs/PNGs/OpenGraph), `public/` (favicons, manifest, `crisbraatz.png`), `tests/unit/`, `tests/e2e/`.
+- **Structure:** `src/components/` (`Head.astro`, `SiteHeader.astro`, `CommandPalette.astro`, `AboutFlipCards.astro`, `PresencePage.astro`, `TechIcon.astro`, `UiIcon.astro`), `src/data/` (`projects.ts`, `books.ts`), `src/layouts/` (`BaseLayout.astro`), `src/i18n/` (`locale.ts`, `translations.ts`), `src/styles/` (`tokens.css`, `global.css`), `src/content.config.ts`, `src/pages/` (`/`, `/en/`, `/pt-br/`), `brand/` (Midnight Console & Emerald `[>█]` SVGs/PNGs/OpenGraph), `public/` (favicons, manifest, `crisbraatz.png`, local portraits, project marks, About visuals, and 12 official book covers), `tests/unit/`, `tests/e2e/`.
 - **Design Memory:** [`.tailor/design.md`](design.md).
+- **Exemplars:** [`.tailor/exemplar.md`](exemplar.md).
 
 ## 5. Delivery
 
@@ -37,10 +38,7 @@
 
 ## 6. Features
 
-_No product features delivered yet — scaffold only. Planned next features via `tailor-add-feature`:_
-
-- Root `/` browser-language detection redirect to `/en/` or `/pt-br/` with minimalist branded terminal loading screen (centered `crisbraatz` logo + creative terminal loader, no body copy, `<noscript>` fallback).
-- Localized presence homepage (`/en/` and `/pt-br/`): Identity (engineering + personal bio), Selected Open-Source Projects (`Tailor`, `Aspiready`, `MetaphonePtBr`, `Chronova`), Reading Shelf, Contact links, Dark/Light theme toggle, and optional `⌘K` quick navigation.
+- [`personal-presence-site`](features/personal-presence-site.md) — Complete bilingual (`/`, `/en/`, `/pt-br/`) personal presence site: root browser-language redirect with minimalist terminal loader, zero-flash Dark/Light theme + language persistence in `localStorage`, theme-aware portrait, Hero with direct Email/GitHub/LinkedIn links, About with 4 single-active 3D flip cards (Lakers/Kobe, Ocean/SUP/Dive, Dachshund, VW → Audi → Porsche), 4 selected open-source projects with brand marks and tech SVG icons, chronological filterable 12-book reading shelf (4 per row on desktop with live category count), and `⌘K` command palette.
 
 ## 7. Pending
 
@@ -50,3 +48,4 @@ _No product features delivered yet — scaffold only. Planned next features via 
 ## 8. History
 
 - `2026-12-09` · `tailor-new-project` · Created Midnight Console & Emerald brand assets (`brand/`), design memory, level 2/3 skills, Astro 7.4.14 static bilingual scaffold, quality/accessibility/security gates, CI, GitHub Pages deploy pipeline, and deploy guide.
+- `2026-12-09` · `tailor-add-feature` (`personal-presence-site`) · Shipped the complete bilingual personal presence site (root language redirect loader, theme/locale persistence, Hero with theme-paired portrait, 4 interactive About flip cards, 4 projects with tech icons, 12 chronological filterable books with official covers, `⌘K` palette) and established `.tailor/exemplar.md`.

@@ -1,5 +1,195 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { LOCALE_STORAGE_KEY } from '../i18n/locale';
+import { TRANSLATIONS } from '../i18n/translations';
+
+const copy = TRANSLATIONS.en.redirect;
 ---
 
-<BaseLayout locale="en" />
+<BaseLayout locale="en" bodyClass="redirect-body">
+  <main class="redirect-shell" aria-label={copy.loadingLabel}>
+    <div class="redirect-stage">
+      <div class="brand-logo-wrap" aria-hidden="true">
+        <img
+          src="/images/crisbraatz-logo-dark.svg"
+          alt="crisbraatz"
+          width="240"
+          height="44"
+          class="logo-for-dark"
+          decoding="sync"
+          loading="eager"
+        />
+        <img
+          src="/images/crisbraatz-logo-light.svg"
+          alt="crisbraatz"
+          width="240"
+          height="44"
+          class="logo-for-light"
+          decoding="sync"
+          loading="eager"
+        />
+      </div>
+
+      <div class="terminal-loader" role="status" aria-live="polite" aria-label={copy.loadingLabel}>
+        <span class="loader-chevron" aria-hidden="true">
+          &gt;
+        </span>
+        <span class="loader-track" aria-hidden="true">
+          <span class="loader-block"></span>
+          <span class="loader-block"></span>
+          <span class="loader-block"></span>
+        </span>
+      </div>
+
+      <noscript>
+        <nav class="noscript-nav" aria-label={copy.noscriptPrompt}>
+          <a href="/en/">English</a>
+          <a href="/pt-br/">Português (Brasil)</a>
+        </nav>
+      </noscript>
+    </div>
+  </main>
+
+  <script is:inline define:vars={{ localeStorageKey: LOCALE_STORAGE_KEY }}>
+    (() => {
+      const resolveTarget = () => {
+        try {
+          const saved = window.localStorage.getItem(localeStorageKey);
+
+          if (saved) {
+            const normalizedSaved = saved.trim().toLowerCase();
+
+            if (normalizedSaved === 'pt' || normalizedSaved.startsWith('pt-')) {
+              return '/pt-br/';
+            }
+
+            if (normalizedSaved === 'en' || normalizedSaved.startsWith('en-')) {
+              return '/en/';
+            }
+          }
+        } catch {
+          // Ignore storage restrictions and fall back to browser language.
+        }
+
+        const candidates =
+          Array.isArray(navigator.languages) && navigator.languages.length > 0
+            ? navigator.languages
+            : [navigator.language || 'en'];
+
+        for (const candidate of candidates) {
+          const normalized = String(candidate).trim().toLowerCase();
+
+          if (normalized === 'pt' || normalized.startsWith('pt-')) {
+            return '/pt-br/';
+          }
+
+          if (normalized === 'en' || normalized.startsWith('en-')) {
+            return '/en/';
+          }
+        }
+
+        return '/en/';
+      };
+
+      const destination = resolveTarget() + window.location.hash;
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const delayMs = prefersReducedMotion ? 0 : 280;
+
+      window.setTimeout(() => {
+        window.location.replace(destination);
+      }, delayMs);
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .redirect-shell {
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: var(--space-6);
+    background-image:
+      linear-gradient(rgb(52 211 153 / 4%) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(52 211 153 / 4%) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .redirect-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-6);
+  }
+
+  .brand-logo-wrap img {
+    width: clamp(190px, 42vw, 250px);
+    height: auto;
+  }
+
+  .terminal-loader {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 0.95rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    font-family: var(--font-mono);
+  }
+
+  .loader-chevron {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .loader-track {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .loader-block {
+    width: 0.5rem;
+    height: 1rem;
+    border-radius: 2px;
+    background-color: var(--color-accent);
+    opacity: 0.25;
+    animation: terminal-pulse 900ms var(--ease-out) infinite;
+  }
+
+  .loader-block:nth-child(2) {
+    animation-delay: 150ms;
+  }
+
+  .loader-block:nth-child(3) {
+    animation-delay: 300ms;
+  }
+
+  @keyframes terminal-pulse {
+    0%,
+    100% {
+      opacity: 0.25;
+      transform: scaleY(0.8);
+    }
+
+    45% {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+  }
+
+  .noscript-nav {
+    display: flex;
+    gap: var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+
+  .noscript-nav a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>

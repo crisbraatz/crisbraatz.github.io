@@ -1,0 +1,1117 @@
+---
+import { BOOK_CATEGORIES, BOOKS } from '../data/books';
+import { PROJECTS } from '../data/projects';
+import { LOCALE_STORAGE_KEY, THEME_STORAGE_KEY, type SupportedLocale } from '../i18n/locale';
+import { TRANSLATIONS } from '../i18n/translations';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AboutFlipCards from './AboutFlipCards.astro';
+import CommandPalette from './CommandPalette.astro';
+import SiteHeader from './SiteHeader.astro';
+import TechIcon from './TechIcon.astro';
+import UiIcon from './UiIcon.astro';
+
+interface Props {
+  locale: SupportedLocale;
+}
+
+const { locale } = Astro.props;
+const copy = TRANSLATIONS[locale];
+const currentYear = 2026;
+const initialBookCountLabel = `${BOOKS.length} ${copy.reading.countPlural}`;
+---
+
+<BaseLayout locale={locale}>
+  <a class="skip-link" href="#main-content">
+    {copy.skipToContent}
+  </a>
+
+  <div id="top"></div>
+  <SiteHeader locale={locale} copy={copy.nav} />
+
+  <main id="main-content" class="page-main">
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <p class="hero-prompt">
+            <span class="prompt-chevron" aria-hidden="true">
+              &gt;
+            </span>
+            <span>{copy.hero.greeting}</span>
+            <span class="prompt-cursor" aria-hidden="true"></span>
+          </p>
+
+          <h1 id="hero-heading" class="hero-title">
+            {copy.hero.headline}
+          </h1>
+
+          <p class="hero-lead">{copy.hero.lead}</p>
+
+          <p class="hero-location">{copy.hero.location}</p>
+
+          <div class="hero-actions">
+            <a href="mailto:crisbraatz@icloud.com" class="primary-action">
+              <UiIcon name="email" size={16} />
+              <span>{copy.hero.primaryCta}</span>
+            </a>
+
+            <a
+              href="https://github.com/crisbraatz"
+              target="_blank"
+              rel="noreferrer"
+              class="social-link"
+            >
+              <UiIcon name="github" size={18} />
+              <span>GitHub</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/crisbraatz/"
+              target="_blank"
+              rel="noreferrer"
+              class="social-link"
+            >
+              <UiIcon name="linkedin" size={18} />
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="portrait-frame">
+          <img
+            src="/images/avatar-dark.jpg"
+            alt={copy.hero.portraitAlt}
+            width="220"
+            height="220"
+            class="portrait-image asset-for-dark"
+            loading="eager"
+            decoding="async"
+          />
+          <img
+            src="/images/avatar-light.jpg"
+            alt={copy.hero.portraitAlt}
+            width="220"
+            height="220"
+            class="portrait-image asset-for-light"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="content-section" aria-labelledby="about-heading">
+      <h2 id="about-heading" class="section-title">
+        {copy.about.heading}
+      </h2>
+
+      <div class="about-prose">
+        <p>{copy.about.engineeringParagraph}</p>
+      </div>
+
+      <h3 class="subsection-title">{copy.about.interestsHeading}</h3>
+      <AboutFlipCards copy={copy.about} />
+    </section>
+
+    <section id="projects" class="content-section" aria-labelledby="projects-heading">
+      <div class="section-header">
+        <h2 id="projects-heading" class="section-title">
+          {copy.projects.heading}
+        </h2>
+        <p class="section-intro">{copy.projects.intro}</p>
+      </div>
+
+      <div class="projects-grid">
+        {PROJECTS.map((project) => (
+          <article class:list={['project-card', project.featured && 'project-card-featured']}>
+            <a href={project.url} target="_blank" rel="noreferrer" class="project-link">
+              <div class="project-top">
+                <div class="project-identity">
+                  <span class="project-mark">
+                    <img
+                      src={project.iconDark}
+                      alt=""
+                      width="32"
+                      height="32"
+                      class="asset-for-dark"
+                      loading="lazy"
+                    />
+                    <img
+                      src={project.iconLight}
+                      alt=""
+                      width="32"
+                      height="32"
+                      class="asset-for-light"
+                      loading="lazy"
+                    />
+                  </span>
+
+                  <div>
+                    <h3 class="project-name">{project.name}</h3>
+                    <p class="project-highlight">{project.highlight[locale]}</p>
+                  </div>
+                </div>
+
+                <span class="project-external" aria-hidden="true">
+                  <UiIcon name="external" size={16} />
+                </span>
+              </div>
+
+              <p class="project-summary">{project.summary[locale]}</p>
+
+              <ul class="tech-list" aria-label={copy.projects.stackLabel}>
+                {project.techIcons.map((tech) => (
+                  <li class="tech-badge" title={tech.label}>
+                    <TechIcon id={tech.id} size={15} />
+                    <span>{tech.label}</span>
+                  </li>
+                ))}
+              </ul>
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="reading" class="content-section reading-section" aria-labelledby="reading-heading">
+      <div class="section-header reading-header">
+        <div>
+          <h2 id="reading-heading" class="section-title">
+            {copy.reading.heading}
+          </h2>
+          <p class="section-intro">{copy.reading.intro}</p>
+        </div>
+        <span
+          class="reading-count"
+          data-reading-count
+          data-singular={copy.reading.countSingular}
+          data-plural={copy.reading.countPlural}
+          aria-live="polite"
+        >
+          {initialBookCountLabel}
+        </span>
+      </div>
+
+      <div class="reading-filters" role="group" aria-label={copy.reading.filterLabel}>
+        <button type="button" class="filter-pill" data-book-filter="all" aria-pressed="true">
+          {copy.reading.allCategory}
+        </button>
+        {BOOK_CATEGORIES.map((category) => (
+          <button
+            type="button"
+            class="filter-pill"
+            data-book-filter={category}
+            aria-pressed="false"
+          >
+            {copy.reading.categories[category]}
+          </button>
+        ))}
+      </div>
+
+      <ul class="books-grid">
+        {BOOKS.map((book) => {
+          const authorLabel = typeof book.author === 'string' ? book.author : book.author[locale];
+
+          return (
+            <li class="book-card" data-book-card data-book-category={book.category}>
+              <div class="book-cover-stage">
+                <img
+                  src={book.cover}
+                  alt={`${book.title[locale]} — ${authorLabel}`}
+                  width="180"
+                  height="270"
+                  class="book-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="book-meta">
+                <span class="book-year">{book.yearLabel[locale]}</span>
+                <h3 class="book-title">{book.title[locale]}</h3>
+                <p class="book-author">{authorLabel}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; {currentYear} Cristopher Braatz Cardoso</span>
+      <span>{copy.footer.copyright}</span>
+    </div>
+  </footer>
+
+  <CommandPalette locale={locale} copy={copy} />
+
+  <script
+    is:inline
+    define:vars={{
+      currentLocale: locale,
+      localeStorageKey: LOCALE_STORAGE_KEY,
+      themeStorageKey: THEME_STORAGE_KEY,
+    }}
+  >
+    (() => {
+      const saveStorage = (key, value) => {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch {
+          // Ignore storage restrictions.
+        }
+      };
+
+      const applyTheme = (theme) => {
+        document.documentElement.dataset.theme = theme;
+        saveStorage(themeStorageKey, theme);
+
+        document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+          button.setAttribute('aria-pressed', String(theme === 'light'));
+        });
+      };
+
+      const toggleTheme = () => {
+        const current = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      };
+
+      // Sync initial toggle button ARIA state with boot theme.
+      const initialTheme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+      document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(initialTheme === 'light'));
+        button.addEventListener('click', toggleTheme);
+      });
+
+      // Persist explicit locale switches.
+      document.querySelectorAll('[data-locale-switch]').forEach((link) => {
+        link.addEventListener('click', () => {
+          const nextLocale = link.getAttribute('data-locale-switch');
+
+          if (nextLocale) {
+            saveStorage(localeStorageKey, nextLocale);
+          }
+        });
+      });
+
+      // Record visited locale when none was saved yet so `/` remembers the user's experience.
+      try {
+        if (!window.localStorage.getItem(localeStorageKey)) {
+          window.localStorage.setItem(localeStorageKey, currentLocale);
+        }
+      } catch {
+        // Ignore storage restrictions.
+      }
+
+      // Interactive 3D flip cards in About section (single flipped card at a time).
+      const flipCards = Array.from(document.querySelectorAll('[data-flip-card]'));
+
+      const setCardFlipped = (card, flipped) => {
+        card.setAttribute('aria-pressed', String(flipped));
+        const front = card.querySelector('[data-flip-front]');
+        const back = card.querySelector('[data-flip-back]');
+        front?.setAttribute('aria-hidden', String(flipped));
+        back?.setAttribute('aria-hidden', String(!flipped));
+      };
+
+      flipCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const isAlreadyFlipped = card.getAttribute('aria-pressed') === 'true';
+
+          flipCards.forEach((otherCard) => {
+            if (otherCard !== card && otherCard.getAttribute('aria-pressed') === 'true') {
+              setCardFlipped(otherCard, false);
+            }
+          });
+
+          setCardFlipped(card, !isAlreadyFlipped);
+        });
+      });
+
+      // Interactive category filter for the reading shelf.
+      const filterButtons = Array.from(document.querySelectorAll('[data-book-filter]'));
+      const bookCards = Array.from(document.querySelectorAll('[data-book-card]'));
+      const countBadge = document.querySelector('[data-reading-count]');
+
+      const applyBookFilter = (selectedCategory) => {
+        let visibleCount = 0;
+
+        bookCards.forEach((card) => {
+          const cardCategory = card.getAttribute('data-book-category');
+          const visible = selectedCategory === 'all' || cardCategory === selectedCategory;
+          card.hidden = !visible;
+
+          if (visible) {
+            visibleCount += 1;
+          }
+        });
+
+        filterButtons.forEach((button) => {
+          const active = button.getAttribute('data-book-filter') === selectedCategory;
+          button.setAttribute('aria-pressed', String(active));
+        });
+
+        if (countBadge) {
+          const singular = countBadge.getAttribute('data-singular') || 'book';
+          const plural = countBadge.getAttribute('data-plural') || 'books';
+          countBadge.textContent = `${visibleCount} ${visibleCount === 1 ? singular : plural}`;
+        }
+      };
+
+      filterButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const category = button.getAttribute('data-book-filter') || 'all';
+          applyBookFilter(category);
+        });
+      });
+
+      // Command palette logic (instant open/close per design engineering guidance).
+      const dialog = document.getElementById('command-palette');
+
+      if (!(dialog instanceof HTMLDialogElement)) {
+        return;
+      }
+
+      const input = dialog.querySelector('[data-palette-input]');
+      const closeBtn = dialog.querySelector('[data-palette-close]');
+      const emptyState = dialog.querySelector('[data-palette-empty]');
+      const items = Array.from(dialog.querySelectorAll('[data-palette-item]'));
+      const groups = Array.from(dialog.querySelectorAll('[data-palette-group]'));
+      let activeIndex = 0;
+
+      const getVisibleItems = () => items.filter((item) => !item.hidden);
+
+      const updateActiveItem = (nextIndex) => {
+        const visible = getVisibleItems();
+
+        if (visible.length === 0) {
+          activeIndex = -1;
+
+          return;
+        }
+
+        activeIndex = (nextIndex + visible.length) % visible.length;
+        visible.forEach((item, index) => {
+          item.dataset.active = String(index === activeIndex);
+        });
+        visible[activeIndex]?.scrollIntoView({ block: 'nearest' });
+      };
+
+      const filterItems = (query) => {
+        const term = query.trim().toLowerCase();
+
+        items.forEach((item) => {
+          const matches = !term || (item.textContent || '').toLowerCase().includes(term);
+          item.hidden = !matches;
+          item.dataset.active = 'false';
+        });
+
+        groups.forEach((group) => {
+          const hasVisible = group.querySelector('[data-palette-item]:not([hidden])') !== null;
+          group.hidden = !hasVisible;
+        });
+
+        const visible = getVisibleItems();
+
+        if (emptyState) {
+          emptyState.hidden = visible.length > 0;
+        }
+
+        updateActiveItem(0);
+      };
+
+      const openPalette = () => {
+        if (dialog.open) {
+          return;
+        }
+
+        if (input instanceof HTMLInputElement) {
+          input.value = '';
+        }
+
+        filterItems('');
+        dialog.showModal();
+
+        if (input instanceof HTMLInputElement) {
+          input.focus();
+        }
+      };
+
+      const closePalette = () => {
+        if (dialog.open) {
+          dialog.close();
+        }
+      };
+
+      const runItemAction = (item) => {
+        const action = item.getAttribute('data-action');
+        const target = item.getAttribute('data-target') || '';
+
+        if (action === 'scroll' && target) {
+          closePalette();
+          const section = document.querySelector(target);
+
+          if (section) {
+            section.scrollIntoView({ behavior: 'smooth' });
+          }
+
+          return;
+        }
+
+        if (action === 'external' && target) {
+          closePalette();
+          window.open(target, '_blank', 'noopener,noreferrer');
+
+          return;
+        }
+
+        if (action === 'theme') {
+          toggleTheme();
+          closePalette();
+
+          return;
+        }
+
+        if (action === 'locale' && target) {
+          const localeValue = item.getAttribute('data-locale-value');
+
+          if (localeValue) {
+            saveStorage(localeStorageKey, localeValue);
+          }
+
+          window.location.assign(target);
+
+          return;
+        }
+
+        if (action === 'copy-email' && target) {
+          if (navigator.clipboard?.writeText) {
+            void navigator.clipboard.writeText(target);
+          }
+
+          const labelEl = item.querySelector('[data-copy-email-label]');
+          const copiedText = dialog.dataset.copiedLabel || 'Copied';
+
+          if (labelEl) {
+            const original = labelEl.textContent;
+            labelEl.textContent = copiedText;
+            window.setTimeout(() => {
+              labelEl.textContent = original;
+              closePalette();
+            }, 600);
+          } else {
+            closePalette();
+          }
+        }
+      };
+
+      document.querySelectorAll('[data-open-command-palette]').forEach((button) => {
+        button.addEventListener('click', openPalette);
+      });
+
+      closeBtn?.addEventListener('click', closePalette);
+
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) {
+          closePalette();
+        }
+      });
+
+      items.forEach((item) => {
+        item.addEventListener('click', () => runItemAction(item));
+      });
+
+      if (input instanceof HTMLInputElement) {
+        input.addEventListener('input', () => filterItems(input.value));
+      }
+
+      document.addEventListener('keydown', (event) => {
+        if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+          event.preventDefault();
+
+          if (dialog.open) {
+            closePalette();
+          } else {
+            openPalette();
+          }
+
+          return;
+        }
+
+        if (!dialog.open) {
+          return;
+        }
+
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          closePalette();
+        } else if (event.key === 'ArrowDown') {
+          event.preventDefault();
+          updateActiveItem(activeIndex + 1);
+        } else if (event.key === 'ArrowUp') {
+          event.preventDefault();
+          updateActiveItem(activeIndex - 1);
+        } else if (event.key === 'Enter') {
+          const visible = getVisibleItems();
+          const current = visible[activeIndex];
+
+          if (current) {
+            event.preventDefault();
+            runItemAction(current);
+          }
+        }
+      });
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .page-main {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 var(--space-6) var(--space-18);
+  }
+
+  /* Hero */
+  .hero-section {
+    padding: var(--space-18) 0 var(--space-12);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 210px;
+    gap: var(--space-12);
+    align-items: center;
+  }
+
+  .hero-prompt {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 var(--space-4);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-accent);
+  }
+
+  .prompt-chevron {
+    color: var(--color-text-muted);
+    font-weight: 700;
+  }
+
+  .prompt-cursor {
+    width: 0.55rem;
+    height: 1.05rem;
+    border-radius: 2px;
+    background-color: var(--color-accent);
+    animation: cursor-blink 1.15s steps(1, end) infinite;
+  }
+
+  @keyframes cursor-blink {
+    0%,
+    55% {
+      opacity: 1;
+    }
+
+    56%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .hero-title {
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-display);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--color-text);
+  }
+
+  .hero-lead {
+    margin: 0 0 var(--space-4);
+    max-width: 60ch;
+    font-size: var(--text-body);
+    color: var(--color-text-muted);
+  }
+
+  .hero-location {
+    margin: 0 0 var(--space-6);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .primary-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.15rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+    font-weight: 700;
+    font-size: 0.92rem;
+    text-decoration: none;
+    transition:
+      transform var(--duration-fast) var(--ease-out),
+      opacity var(--duration-fast) var(--ease-out);
+  }
+
+  .primary-action:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+
+  .primary-action:active {
+    transform: scale(0.97);
+  }
+
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.62rem 0.95rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .social-link:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-1px);
+  }
+
+  .social-link:active {
+    transform: scale(0.97);
+  }
+
+  .portrait-frame {
+    position: relative;
+    width: 210px;
+    height: 210px;
+    border-radius: 26px;
+    padding: 4px;
+    border: 2px solid color-mix(in srgb, var(--color-accent) 65%, var(--color-border));
+    background-color: var(--color-surface);
+    overflow: hidden;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .portrait-frame:hover {
+    transform: translateY(-3px);
+  }
+
+  .portrait-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+  }
+
+  /* Shared sections */
+  .content-section {
+    padding: var(--space-12) 0;
+    border-bottom: 1px solid var(--color-border);
+    scroll-margin-top: 4.5rem;
+  }
+
+  .reading-section {
+    border-bottom: 0;
+    padding-bottom: var(--space-6);
+  }
+
+  .section-header {
+    margin-bottom: var(--space-6);
+  }
+
+  .section-title {
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-h2);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+  }
+
+  .section-intro {
+    margin: 0;
+    max-width: var(--measure-max);
+    color: var(--color-text-muted);
+    font-size: var(--text-body);
+  }
+
+  /* About */
+  .about-prose {
+    max-width: var(--measure-max);
+    margin-bottom: var(--space-8);
+    color: var(--color-text-muted);
+    font-size: var(--text-body);
+  }
+
+  .about-prose p {
+    margin: 0;
+  }
+
+  .subsection-title {
+    margin: 0 0 var(--space-4);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  /* Projects */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .project-card {
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    transition:
+      transform var(--duration-base) var(--ease-out),
+      border-color var(--duration-base) var(--ease-out);
+  }
+
+  .project-card-featured {
+    border-top: 2px solid var(--color-accent);
+  }
+
+  .project-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-accent);
+  }
+
+  .project-link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: var(--space-6);
+    text-decoration: none;
+    gap: var(--space-4);
+  }
+
+  .project-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .project-identity {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .project-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    padding: 6px;
+    flex-shrink: 0;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .project-card:hover .project-mark {
+    transform: scale(1.06);
+  }
+
+  .project-mark img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+  }
+
+  .project-name {
+    margin: 0;
+    font-size: var(--text-h3);
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .project-highlight {
+    margin: 0.15rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--color-accent);
+  }
+
+  .project-external {
+    color: var(--color-text-muted);
+    transition:
+      transform var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
+  .project-card:hover .project-external {
+    color: var(--color-accent);
+    transform: translate(2px, -2px);
+  }
+
+  .project-summary {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+    flex: 1;
+  }
+
+  .tech-list {
+    list-style: none;
+    margin: 0;
+    padding: var(--space-3) 0 0;
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .tech-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.22rem 0.55rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    color: var(--color-text-muted);
+  }
+
+  /* Reading Shelf */
+  .reading-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .reading-header > div {
+    flex: 1 1 28rem;
+    min-width: 0;
+  }
+
+  .reading-count {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--color-secondary);
+    padding: 0.28rem 0.78rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    white-space: nowrap;
+  }
+
+  .reading-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: var(--space-8);
+  }
+
+  .filter-pill {
+    appearance: none;
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .filter-pill:hover {
+    border-color: var(--color-accent);
+    color: var(--color-text);
+  }
+
+  .filter-pill:active {
+    transform: scale(0.97);
+  }
+
+  .filter-pill[aria-pressed='true'] {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+    font-weight: 700;
+  }
+
+  .books-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-6) var(--space-6);
+  }
+
+  .book-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    perspective: 720px;
+  }
+
+  .book-card[hidden] {
+    display: none;
+  }
+
+  .book-cover-stage {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    border-radius: 6px 10px 10px 6px;
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    transform-origin: left center;
+    transition:
+      transform var(--duration-base) var(--ease-out),
+      border-color var(--duration-base) var(--ease-out);
+  }
+
+  .book-cover-stage::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 6px;
+    background: linear-gradient(90deg, rgb(0 0 0 / 35%), transparent);
+    pointer-events: none;
+  }
+
+  .book-card:hover .book-cover-stage {
+    transform: translateY(-6px) rotateY(-8deg);
+    border-color: var(--color-accent);
+  }
+
+  .book-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .book-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+  }
+
+  .book-year {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--color-accent);
+  }
+
+  .book-title {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-text);
+  }
+
+  .book-author {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+  }
+
+  /* Footer */
+  .site-footer {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .footer-inner {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: var(--space-6);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+  }
+
+  @media (width <= 860px) {
+    .books-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-6) var(--space-4);
+    }
+  }
+
+  @media (width <= 760px) {
+    .page-main {
+      padding: 0 var(--space-4) var(--space-12);
+    }
+
+    .hero-section {
+      padding: var(--space-12) 0 var(--space-8);
+    }
+
+    .hero-layout {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+    }
+
+    .portrait-frame {
+      order: -1;
+      width: 140px;
+      height: 140px;
+      border-radius: 20px;
+    }
+
+    .portrait-image {
+      border-radius: 15px;
+    }
+
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .footer-inner {
+      padding: var(--space-4);
+    }
+  }
+
+  @media (width <= 580px) {
+    .books-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

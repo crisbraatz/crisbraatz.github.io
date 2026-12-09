@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Tailor icon</title>
+  <desc id="desc">A T-shaped tailoring needle with a single accent stitch.</desc>
+  <path fill="#F8F4EC" fill-rule="evenodd" d="M16 52V36a16 16 0 0 1 16-16h80l-11 19H74v49l-15 20-5-8V39H34a3 3 0 0 0-3 3v2l-15 8Zm44-3v15a4 4 0 0 0 8 0V49a4 4 0 0 0-8 0Z"/>
+  <path fill="#FF664D" d="m78 84 11-16h14L92 84Z"/>
+</svg>

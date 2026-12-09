@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Chronova icon</title>
+  <rect width="64" height="64" rx="15" fill="#14272D"/>
+  <path fill="#82DFBE" d="M8 31h12v17H8zM24 24h14v24H24z"/>
+  <path fill="#F4BC73" fill-rule="evenodd" d="M42 16h14v32H42zM46 20v10h6V20z"/>
+</svg>

@@ -30,7 +30,7 @@ _Note from user:_ admired the layout craft, flow, and personality across these r
 | `--color-border`          | `#243154`      | `#CBD5E1` | Structural dividers and outlines                             |
 | `--color-text`            | `#EDF2FF`      | `#0B1020` | Primary prose and headings                                   |
 | `--color-text-muted`      | `#9BA8C7`      | `#475569` | Secondary metadata and descriptions                          |
-| `--color-accent`          | `#34D399`      | `#059669` | Primary signal (emerald prompt/cursor, links, active states) |
+| `--color-accent`          | `#34D399`      | `#046C4E` | Primary signal (emerald prompt/cursor, links, active states) |
 | `--color-accent-contrast` | `#0B1020`      | `#FFFFFF` | Foreground on accent fills                                   |
 | `--color-secondary`       | `#A78BFA`      | `#5B21B6` | Quiet secondary syntax accent                                |
 
