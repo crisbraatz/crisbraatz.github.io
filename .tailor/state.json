@@ -1,15 +1,27 @@
 {
   "schemaVersion": 1,
-  "tailorVersion": "v1.1.0",
+  "tailorVersion": "v2.0.0",
   "initialized": true,
   "initializedBy": "tailor-new-project",
   "profile": "professional",
-  "saveMode": "main",
+  "saveMode": "branch",
   "platforms": ["web"],
   "environments": ["local", "production"],
   "repository": {
     "remote": "origin",
-    "host": "github"
+    "host": "github",
+    "provider": "github",
+    "defaultBranch": "main",
+    "visibility": "public",
+    "collaboration": "solo",
+    "protection": {
+      "branchProtected": true,
+      "requirePullRequest": true,
+      "requireReviews": false,
+      "requiredChecks": ["verify"],
+      "blockForcePushAndDeletion": true,
+      "releasePermissions": false
+    }
   },
   "exemplar": ".tailor/exemplar.md",
   "pending": {
@@ -17,7 +29,24 @@
     "readabilityDebt": 0
   },
   "lastCommand": {
-    "name": "tailor-change-feature",
-    "finishedAt": "2026-12-09T21:26:00Z"
+    "name": "tailor-update-skills",
+    "finishedAt": "2026-12-17T06:27:14Z"
+  },
+  "readmeAudience": "developer",
+  "brand": {
+    "slug": "crisbraatz",
+    "source": "existing",
+    "themeModes": "light-dark",
+    "logo": {
+      "single": null,
+      "light": "brand/crisbraatz-logo-light.svg",
+      "dark": "brand/crisbraatz-logo-dark.svg"
+    },
+    "icon": {
+      "single": null,
+      "light": "brand/crisbraatz-icon-light.svg",
+      "dark": "brand/crisbraatz-icon-dark.svg"
+    },
+    "openGraph": "brand/crisbraatz.png"
   }
 }

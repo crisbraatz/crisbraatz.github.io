@@ -27,11 +27,22 @@ Built the complete bilingual static presence site in Midnight Console & Emerald 
 
 ## Acceptance Criteria
 
-- **Given** a visitor accesses `/` with Portuguese browser settings and no saved preference, **when** the page loads, **then** `/` serves full OpenGraph/favicon HTML metadata, displays the minimalist logo + terminal pulse loader, and redirects to `/pt-br/`.
-- **Given** a visitor switches language or color theme on `/en/` or `/pt-br/`, **when** they reload or revisit `/`, **then** both preferences persist via `localStorage` with zero theme flash.
-- **Given** a visitor clicks a card in `#about`, **when** they click a second card, **then** the second card flips open (`aria-pressed="true"`) and the previously opened card automatically flips back (`aria-pressed="false"`).
-- **Given** a visitor views `#reading` on desktop without filters, **when** the shelf renders, **then** all 12 books appear in chronological first-publication order in a 4-column grid with official local covers, and clicking any category filter updates the visible books and live count badge (`12 books` → `3 books` / `12 livros` → `3 livros`).
-- **Given** the built static site is audited with Playwright + Axe on `/en/` and `/pt-br/` in both Dark and Light modes, **when** `npm run verify` runs, **then** there are zero WCAG 2.2 AA violations, zero lint/style/type errors, zero warnings, zero OSV issues, and zero secret leaks.
+- AC-1 **Given** a visitor accesses `/` with Portuguese browser settings and no saved preference, **when** the page loads, **then** `/` serves full OpenGraph/favicon HTML metadata, displays the minimalist logo + terminal pulse loader, and redirects to `/pt-br/`.
+- AC-2 **Given** a visitor switches language or color theme on `/en/` or `/pt-br/`, **when** they reload or revisit `/`, **then** both preferences persist via `localStorage` with zero theme flash.
+- AC-3 **Given** a visitor clicks a card in `#about`, **when** they click a second card, **then** the second card flips open (`aria-pressed="true"`) and the previously opened card automatically flips back (`aria-pressed="false"`).
+- AC-4 **Given** a visitor views `#reading` on desktop without filters, **when** the shelf renders, **then** all 12 books appear in chronological first-publication order in a 4-column grid with official local covers, and clicking any category filter updates the visible books and live count badge (`12 books` → `3 books` / `12 livros` → `3 livros`).
+- AC-5 **Given** the built static site is audited with Playwright + Axe on `/en/` and `/pt-br/` in both Dark and Light modes, **when** `npm run verify` runs, **then** there are zero WCAG 2.2 AA violations, zero lint/style/type errors, zero warnings, zero OSV issues, and zero secret leaks.
+
+## Verification ledger
+
+| Criterion | Method    | Evidence                                                                                            | Verdict |
+| --------- | --------- | --------------------------------------------------------------------------------------------------- | ------- |
+| AC-1      | automated | Playwright root metadata and Portuguese redirect tests                                              | passed  |
+| AC-2      | automated | Playwright saved language and theme reload checks                                                   | passed  |
+| AC-2      | human     | Check for a theme flash on first paint under slow loading                                           | pending |
+| AC-3      | automated | Localized presence tests check exclusive flip card selection                                        | passed  |
+| AC-4      | automated | Vitest catalog ordering and Playwright desktop columns, category counts and reset in both languages | passed  |
+| AC-5      | automated | npm run verify, Axe in both themes and locales, OSV-Scanner and Gitleaks                            | passed  |
 
 ## Affected Files
 

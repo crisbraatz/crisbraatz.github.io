@@ -1,6 +1,6 @@
 ---
 name: tech-astro
-description: Official-doc-grounded guidance for building static, bilingual (en / pt-BR) Astro sites with strict TypeScript, Content Collections, shared SEO/OpenGraph metadata, and GitHub Pages deployment.
+description: Official-doc-grounded guidance for building static, bilingual (en / pt-BR) Astro sites with strict TypeScript, Typed catalogs, shared SEO/OpenGraph metadata, and GitHub Pages deployment.
 ---
 
 # Astro (Static Site Generation)
@@ -18,9 +18,9 @@ description: Official-doc-grounded guidance for building static, bilingual (en /
 - Store UI copy in typed TypeScript dictionaries under `src/i18n/` so missing translation keys fail compilation.
 - Emit `<link rel="alternate" hreflang="en">`, `<link rel="alternate" hreflang="pt-BR">`, `<link rel="alternate" hreflang="x-default">`, and `<link rel="canonical">` in the shared `<Head>` component.
 
-## Content Collections
+## Typed catalogs
 
-- Define structured content collections (`src/content.config.ts`) with Zod schemas (`astro:content`) for repeatable domain data (such as projects and reading list entries) so invalid metadata fails the build.
+- Keep local data in typed TypeScript modules under `src/data/`. Test the catalog invariants and introduce runtime validation if data comes from an external source.
 - Keep content assets local and verified; never rely on external hotlinks for brand assets or fonts.
 
 ## Styling & Assets
@@ -33,3 +33,10 @@ description: Official-doc-grounded guidance for building static, bilingual (en /
 
 - `npm run check` (`astro check`) must pass with zero errors and zero warnings.
 - `npm run build` (`astro build`) must succeed cleanly and emit static HTML under `dist/`.
+
+## References
+
+Astro 7.5.2. Accessed 2026-12-17.
+
+- <https://docs.astro.build/en/guides/typescript/>
+- <https://docs.astro.build/en/guides/internationalization/>

@@ -19,7 +19,7 @@ No third-party tokens or repository secrets are required. `.github/workflows/dep
 
 ## 4. First deploy
 
-1. Push commits to `main` (or trigger `.github/workflows/deploy.yml` manually under **Actions → Deploy to GitHub Pages → Run workflow**).
+1. Merge a [verified pull request](repository.md) into `main` (or trigger `.github/workflows/deploy.yml` manually under **Actions → Deploy to GitHub Pages → Run workflow**).
 2. Wait for the `build` and `deploy` jobs to complete.
 3. Verify `https://crisbraatz.github.io/`, `https://crisbraatz.github.io/en/`, `https://crisbraatz.github.io/pt-br/`, and `https://crisbraatz.github.io/crisbraatz.png`.
 
@@ -29,4 +29,4 @@ The site is 100% static with no database or external state; the Git history in `
 
 ## 6. Rollback
 
-Revert the offending commit on `main` (`git revert <sha>` and push) — GitHub Actions automatically rebuilds and redeploys the previous known-good state. Avoid force-pushing `main`.
+On a new branch from the latest `main`, revert the faulty change with `git revert <sha>`. Run verification and merge the revert through a pull request. Check the new deployment and all three routes.
