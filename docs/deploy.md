@@ -19,7 +19,7 @@ No third-party tokens or repository secrets are required. `.github/workflows/dep
 
 ## 4. First deploy
 
-1. Merge a [verified pull request](repository.md) into `main` (or trigger `.github/workflows/deploy.yml` manually under **Actions → Deploy to GitHub Pages → Run workflow**).
+1. Merge a [verified pull request](repository.md) into `main` (or trigger `.github/workflows/deploy.yml` manually under **Actions → deploy → Run workflow**).
 2. Wait for the `build` and `deploy` jobs to complete.
 3. Verify `https://crisbraatz.github.io/`, `https://crisbraatz.github.io/en/`, `https://crisbraatz.github.io/pt-br/`, and `https://crisbraatz.github.io/crisbraatz.png`.
 
