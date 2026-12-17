@@ -4,6 +4,5 @@ export default defineConfig({
   test: {
     include: ['tests/unit/**/*.test.ts'],
     exclude: ['tests/e2e/**', 'node_modules/**', 'dist/**'],
-    passWithNoTests: true,
   },
 });

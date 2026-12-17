@@ -87,10 +87,16 @@ test.describe('localized presence pages', () => {
       await carsCard.click();
       await expect(carsCard).toHaveAttribute('aria-pressed', 'false');
 
-      // Interactive book category filter + live count badge
-      await page.locator('[data-book-filter="code"]').click();
-      await expect(page.locator('[data-book-card]:visible')).toHaveCount(3);
-      await expect(page.locator('[data-reading-count]')).toHaveText(route.filteredBadge);
+      const columns = await page
+        .locator('.books-grid')
+        .evaluate((grid) => getComputedStyle(grid).gridTemplateColumns.split(' ').length);
+      expect(columns).toBe(4);
+      for (const category of ['code', 'leadership', 'discipline', 'perspective']) {
+        await page.locator(`[data-book-filter="${category}"]`).click();
+        await expect(page.locator('[data-book-card]:visible')).toHaveCount(3);
+        await expect(page.locator(`[data-book-category="${category}"]:visible`)).toHaveCount(3);
+        await expect(page.locator('[data-reading-count]')).toHaveText(route.filteredBadge);
+      }
 
       await page.locator('[data-book-filter="all"]').click();
       await expect(page.locator('[data-book-card]:visible')).toHaveCount(12);
